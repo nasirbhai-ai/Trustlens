@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102522">
+<title>Sign in | TrustLens</title>
+<meta name="description" content="Sign in to your TrustLens local fraud detection workspace.">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main class="login-layout">
+  <section class="visual-side" aria-label="TrustLens introduction">
+    <div class="visual-grid" aria-hidden="true"></div>
+    <div class="visual-content">
+      <a href="login.html" class="brand" aria-label="TrustLens login"><span class="brand-mark"><span></span></span><span>Trust<span class="brand-accent">Lens</span><small>DIGITAL FRAUD DETECTION</small></span></a>
+      <div class="visual-hero">
+        <div class="scanner-visual" aria-hidden="true">
+          <div class="scanner-grid"></div><div class="scanner-ring r-outer"></div><div class="scanner-ring r-mid"></div><div class="scanner-ring r-inner"></div><div class="scanner-ring r-core"></div>
+          <div class="scanner-line l-h"></div><div class="scanner-line l-v"></div>
+          <div class="sweep"></div>
+          <div class="orbit-point op-a"></div><div class="orbit-point op-b"></div><div class="orbit-point op-c"></div>
+          <div class="scan-bracket br-tl"></div><div class="scan-bracket br-tr"></div><div class="scan-bracket br-bl"></div><div class="scan-bracket br-br"></div>
+          <div class="core-shield"><div class="shield-inner"><div class="shield-lens"></div><div class="shield-tick"></div></div></div>
+          <div class="floating-chip chip-a"><span class="chip-icon">✓</span><span>Local analysis<small>On-device processing</small></span></div>
+          <div class="floating-chip chip-b"><span class="chip-icon warning">!</span><span>Risk detection<small>Identify warning signs</small></span></div>
+        </div>
+        <div class="visual-copy">
+          <h1>See beyond<br><span>the surface.</span></h1>
+          <p>Take a closer look at suspicious links, messages and payment requests before you trust them.</p>
+        </div>
+      </div>
+      <div class="visual-footer"><span class="tiny-dot"></span> Private browser workspace <span class="footer-divider"></span> Educational prototype</div>
+    </div>
+  </section>
+  <section class="form-side">
+    <div class="mobile-brand"><span class="brand-mark"><span></span></span><strong>Trust<span>Lens</span></strong></div>
+    <div class="form-container">
+      <div class="form-top"><span class="portal-icon" aria-hidden="true"><span></span></span><span class="local-tag"><i></i> Local demo mode</span></div>
+      <h2 id="form-title">Welcome back.</h2>
+      <p class="form-subtitle" id="form-subtitle">Sign in with your username and password to access TrustLens.</p>
+      <div class="auth-tabs" role="group" aria-label="Account action"><button type="button" class="tab active" id="signin-tab" aria-pressed="true">Sign in</button><button type="button" class="tab" id="signup-tab" aria-pressed="false">Create account</button></div>
+      <form id="auth-form">
+        <div class="field" id="name-field"><label for="name">Username</label><div class="field-wrap"><span class="field-icon" aria-hidden="true">◎</span><input id="name" name="name" type="text" autocomplete="username" placeholder="Enter your username" maxlength="50" required></div></div>
+        <div class="field" id="email-field" hidden><label for="email">Email address</label><div class="field-wrap"><span class="field-icon" aria-hidden="true">✉</span><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" disabled></div></div>
+        <div class="field"><label for="password">Password</label><div class="field-wrap"><span class="field-icon" aria-hidden="true">⌾</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" maxlength="128" required><button class="visibility" type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></div><small id="password-hint" hidden>Use at least 8 characters. Do not reuse a real password.</small></div>
+        <p class="form-error" id="auth-error" role="alert"></p>
+        <p class="form-success" id="auth-success" role="status"></p>
+        <button type="submit" class="submit-button" id="submit-auth"><span id="submit-label">Sign in to TrustLens</span></button>
+      </form>
+      <div class="privacy-note"><span class="note-icon" aria-hidden="true">i</span><div><strong>Designed for local demonstrations</strong><p>Account details stay in this browser. This is not server-verified authentication. Use a sample email and a password you don't use elsewhere.</p></div></div>
+    </div>
+    <footer class="login-footer"><span>TrustLens</span><span>AI-powered fraud detection prototype</span></footer>
+  </section>
+</main>
+<noscript><p class="noscript">Enable JavaScript to use the TrustLens workspace.</p></noscript>
+<script src="auth.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

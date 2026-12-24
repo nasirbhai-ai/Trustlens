@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102522">
+<title>TrustLens | Fraud Detection</title>
+<meta name="description" content="Check suspicious links, messages, emails and payment requests for possible fraud.">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script>
+<script>if(TrustAuth.consumeHandoff()){document.documentElement.classList.add("authenticated")}else{location.replace("login.html")}</script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#overview" aria-label="TrustLens home"><span class="brand-mark"><span></span></span><span>Trust<span class="brand-accent">Lens</span><small>FRAUD DETECTION</small></span></a>
+  <div class="sidebar-body">
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#overview" data-page="overview" class="nav-link active"><span class="nav-icon">▦</span>Overview</a>
+      <a href="#scan" data-page="scan" class="nav-link"><span class="nav-icon">⌕</span>Threat scanner</a>
+      <a href="#history" data-page="history" class="nav-link"><span class="nav-icon">◷</span>Scan history <span id="nav-count" class="nav-count">0</span></a>
+    </nav>
+    <div class="nav-label second">RESOURCES</div>
+    <nav class="nav" aria-label="Resources">
+      <a href="#guide" data-page="guide" class="nav-link"><span class="nav-icon">▤</span>Safety guide</a>
+      <a href="#about" data-page="about" class="nav-link"><span class="nav-icon">ⓘ</span>About TrustLens</a>
+    </nav>
+  </div>
+  <div class="sidebar-bottom"><div class="privacy-card"><span class="privacy-lock">⌾</span><strong>Private by design</strong><p>Analysis runs in your browser. Your scans stay on this device.</p></div><div class="profile"><span class="avatar" id="profile-avatar">TL</span><div class="profile-info"><strong id="profile-name">Personal workspace</strong><small>Local analysis mode</small></div><button class="logout-icon" id="logout-btn" type="button" title="Sign out" aria-label="Sign out"><span aria-hidden="true">⎋</span></button></div></div>
+</aside>
+<div class="main">
+  <header class="topbar"><div class="breadcrumb"><button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button><span>Workspace</span><span class="crumb-slash">/</span><strong id="crumb">Overview</strong></div><div class="top-right"><span class="local-chip"><i></i> On-device mode</span><button class="icon-button" id="help-btn" title="About TrustLens" aria-label="About TrustLens">?</button></div></header>
+  <main class="content" id="content">
+    <section id="overview" class="page visible">
+      <div class="page-title"><div><h1>Security overview</h1><p>Check suspicious content before you act.</p></div><button class="button primary" data-go="scan"><span class="plus">+</span> New scan</button></div>
+      <div class="hero">
+        <div class="hero-content"><div class="hero-kicker"><span class="hero-dot"></span> DIGITAL FRAUD PROTECTION</div><h2>Pause. Check.<br>Stay protected.</h2><p>Spot warning signs in suspicious links, messages and payment requests with intelligent risk analysis.</p><button class="hero-button" data-go="scan"><span>⌕</span> Analyze a threat</button></div>
+        <div class="hero-art" aria-hidden="true"><div class="radar ring1"></div><div class="radar ring2"></div><div class="radar ring3"></div><div class="crosshair horizontal"></div><div class="crosshair vertical"></div><div class="orbit-dot d1"></div><div class="orbit-dot d2"></div><div class="orbit-dot d3"></div><div class="shield"><div class="shield-inner"><div class="lens"></div><div class="shield-check"></div></div></div><span class="radar-label">LOCAL ANALYSIS</span></div>
+      </div>
+      <div class="section-title"><h2>Your activity</h2><span>All saved scans</span></div>
+      <div class="stats">
+        <article class="stat"><div class="stat-top"><span class="stat-icon teal">▦</span><span>Total scans</span></div><strong id="stat-total">0</strong><p>Content analyzed</p></article>
+        <article class="stat"><div class="stat-top"><span class="stat-icon red">!</span><span>High-risk scans</span></div><strong id="stat-high">0</strong><p>Require extra caution</p></article>
+        <article class="stat"><div class="stat-top"><span class="stat-icon amber">◇</span><span>Medium-risk scans</span></div><strong id="stat-med">0</strong><p>Needs verification</p></article>
+        <article class="stat"><div class="stat-top"><span class="stat-icon green">✓</span><span>Low-risk scans</span></div><strong id="stat-low">0</strong><p>Few detected indicators</p></article>
+      </div>
+      <div class="overview-grid">
+        <article class="panel quick-panel"><div class="panel-heading"><div><h2>What would you like to check?</h2><p>Choose what you received.</p></div></div><div class="quick-grid">
+          <button class="quick-card" data-type="url"><span class="quick-icon aqua">↗</span><span><strong>Website URL</strong><small>Suspicious links & domains</small></span><span class="quick-end">›</span></button>
+          <button class="quick-card" data-type="message"><span class="quick-icon blue">▤</span><span><strong>Message or SMS</strong><small>Scam texts & chat messages</small></span><span class="quick-end">›</span></button>
+          <button class="quick-card" data-type="email"><span class="quick-icon purple">✉</span><span><strong>Email content</strong><small>Phishing & impersonation</small></span><span class="quick-end">›</span></button>
+          <button class="quick-card" data-type="payment"><span class="quick-icon gold">₹</span><span><strong>Payment request</strong><small>UPI & financial scams</small></span><span class="quick-end">›</span></button>
+        </div></article>
+        <article class="panel distribution"><div class="panel-heading"><div><h2>Risk distribution</h2><p>Breakdown of your scan results</p></div></div><div class="distribution-body"><div class="donut" id="donut"><span><strong id="donut-total">0</strong><small>Scans</small></span></div><div class="legend"><div><i class="low-color"></i> Low risk <strong id="legend-low">0</strong></div><div><i class="med-color"></i> Medium risk <strong id="legend-med">0</strong></div><div><i class="high-color"></i> High risk <strong id="legend-high">0</strong></div></div></div></article>
+      </div>
+      <article class="panel recent"><div class="panel-heading"><div><h2>Recent scans</h2><p>Your latest threat checks</p></div><button class="text-button" data-go="history">View history</button></div><div id="recent-list"></div></article>
+    </section>
+
+    <section id="scan" class="page">
+      <div class="page-title"><div><h1>Threat scanner</h1><p>Analyze content for possible fraud and understand the warning signs.</p></div><button class="button secondary" id="reset-scan">Reset scan</button></div>
+      <div class="scan-grid">
+        <article class="panel scan-form"><div class="panel-heading"><div><h2>Analyze suspicious content</h2><p>Select a content type, then paste the text below.</p></div><span class="stat-icon teal">⌕</span></div>
+          <div class="type-tabs" role="group" aria-label="Content type">
+            <button class="type active" data-mode="url"><span>↗</span> Website URL</button><button class="type" data-mode="message"><span>▤</span> Message</button><button class="type" data-mode="email"><span>✉</span> Email</button><button class="type" data-mode="payment"><span>₹</span> Payment</button>
+          </div>
+          <form id="scan-form">
+            <label for="scan-input" id="input-label">Website address</label><textarea id="scan-input" maxlength="10000" rows="7" placeholder="https://example.com" required></textarea>
+            <div class="input-meta"><button class="text-button" type="button" id="example-btn">Try a sample</button><span id="char-count">0 / 10,000</span></div>
+            <p class="input-warning"><span>ⓘ</span> <span id="privacy-hint">Never paste passwords, OTPs, card numbers or other private information. The scanner does not open any link.</span></p>
+            <p class="field-error" id="field-error" role="alert"></p>
+            <label class="save-option"><input type="checkbox" id="save-history" checked> Save a redacted preview to local scan history</label>
+            <button type="submit" class="button primary full"><span>⌕</span> Run risk analysis</button>
+          </form>
+        </article>
+        <article class="panel result-panel" id="result-panel" aria-live="polite"><div class="panel-heading"><div><h2>Risk assessment</h2><p>Model and rule-based analysis</p></div><span class="tag neutral" id="result-status">Ready</span></div>
+          <div id="result-placeholder" class="result-placeholder"><div class="gauge empty-gauge"><div class="gauge-center"><span class="gauge-symbol">⌾</span><small>Awaiting scan</small></div></div><h3>No scan yet</h3><p>Enter suspicious content to see its risk level, detected indicators and suggested next steps.</p><div class="range-key"><span><i class="low-color"></i>Low</span><span><i class="med-color"></i>Medium</span><span><i class="high-color"></i>High</span></div></div>
+          <div id="result-data" hidden><div class="gauge" id="gauge"><div class="gauge-center"><strong id="risk-score">0</strong><small>out of 100</small></div></div><h3 id="risk-label" class="risk-label"></h3><p class="risk-description" id="risk-description"></p><div class="result-section"><h3>Detected indicators</h3><ul id="signal-list" class="signal-list"></ul></div><div class="result-section"><h3>What to do next</h3><ul id="advice-list" class="advice-list"></ul></div><button class="button secondary full" id="download-result">Download report</button><p class="small-note">Risk score is an estimate, not a safety guarantee.</p></div>
+        </article>
+      </div>
+      <div class="panel model-panel"><span class="stat-icon teal">✳</span><div><h2>How TrustLens analyzes content</h2><p>Combines a local Naive Bayes text classifier trained on illustrative examples with checks for common fraud patterns. It does not verify real-time domain reputation, visit URLs or confirm a sender's identity.</p></div></div>
+    </section>
+
+    <section id="history" class="page">
+      <div class="page-title"><div><h1>Scan history</h1><p>Review saved results and export your local activity.</p></div><button class="button primary" data-go="scan"><span>+</span> New scan</button></div>
+      <article class="panel"><div class="panel-heading history-head"><div><h2>Saved scans <span class="count-tag" id="history-count">0</span></h2><p>Only redacted previews are saved on this device.</p></div><div class="history-actions"><button class="button secondary" id="export-history">Export CSV</button><button class="button danger-outline" id="clear-history">Clear history</button></div></div><div class="filters"><input id="history-search" type="search" placeholder="Search saved scans" aria-label="Search saved scans"><select id="history-filter" aria-label="Filter by risk"><option value="all">All risk levels</option><option value="high">High risk</option><option value="medium">Medium risk</option><option value="low">Low risk</option></select></div><div id="history-list"></div></article>
+    </section>
+
+    <section id="guide" class="page"><div class="page-title"><div><h1>Digital safety guide</h1><p>Know the warning signs and take a moment to verify.</p></div></div><div class="guide-grid">
+      <article class="panel guide-card"><span class="quick-icon aqua">↗</span><h2>Suspicious links</h2><p>Be careful with unfamiliar domains, shortened links and unexpected login pages.</p><ul><li>Check the actual domain, not just the displayed text.</li><li>Open a trusted website or app directly instead of using an unexpected link.</li><li>HTTPS encrypts a connection; it does not prove the website is legitimate.</li></ul></article>
+      <article class="panel guide-card"><span class="quick-icon blue">▤</span><h2>Messages and SMS</h2><p>Fraud messages often pressure you to act quickly.</p><ul><li>Be skeptical of unexpected prizes and threats.</li><li>Never share passwords or one-time codes in a chat.</li><li>Verify a sender using a contact method you already trust.</li></ul></article>
+      <article class="panel guide-card"><span class="quick-icon purple">✉</span><h2>Phishing emails</h2><p>Impersonators may pose as your bank, employer or delivery service.</p><ul><li>Inspect the full sender address.</li><li>Avoid unexpected attachments or credential requests.</li><li>Contact the organization using its official channels.</li></ul></article>
+      <article class="panel guide-card"><span class="quick-icon gold">₹</span><h2>Payment requests</h2><p>Unexpected charges and refund requests deserve extra care.</p><ul><li>Review payee and amount in your payment app.</li><li>Never approve an unfamiliar payment request or share your PIN.</li><li>Contact your bank or payment provider promptly if you suspect fraud.</li></ul></article>
+    </div><article class="panel model-panel"><span class="stat-icon amber">!</span><div><h2>Already shared information or made a payment?</h2><p>Contact your bank or payment provider through official channels, secure affected accounts and retain relevant evidence. Consider reporting the incident to your local cybercrime authority.</p></div></article></section>
+
+    <section id="about" class="page"><div class="page-title"><div><h1>About TrustLens</h1><p>AI-powered digital fraud detection prototype.</p></div></div><article class="panel about-panel"><div class="about-logo"><span class="brand-mark"><span></span></span></div><h2>TrustLens</h2><p class="about-intro">A privacy-first educational prototype that helps identify possible warning signs in digital content.</p><div class="about-grid"><div><h3>Detection engine</h3><p>Local Naive Bayes classifier and pattern-based rules produce an explainable risk estimate.</p></div><div><h3>Privacy</h3><p>No scan input is sent to a server and no links are opened. Saved records use redacted previews in browser storage. Local demo accounts are not server-verified access control.</p></div><div><h3>Limitations</h3><p>Illustrative training data is not a validated fraud dataset. TrustLens can miss scams or flag legitimate content. There is no live fraud intelligence, identity verification or guarantee of safety.</p></div><div><h3>Built for learning</h3><p>This responsive web prototype demonstrates text classification, explainable risk scoring, local persistence and reporting without paid API services.</p></div></div><button class="button primary" data-go="scan">Start scanning</button></article></section>
+    <footer>TrustLens · Educational fraud detection prototype <span>Always verify independently.</span></footer>
+  </main>
+</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="details-dialog"><div class="dialog-head"><h2>Scan details</h2><button class="icon-button" id="close-dialog" aria-label="Close">×</button></div><div id="dialog-content"></div></dialog>
+<script src="engine.js"></script><script src="app.js"></script>
+</body></html>
